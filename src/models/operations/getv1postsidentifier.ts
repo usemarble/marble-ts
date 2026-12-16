@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import * as models from "../index.js";
 
@@ -40,7 +41,7 @@ export type GetV1PostsIdentifierRequest = {
 /** @internal */
 export const GetV1PostsIdentifierStatus$outboundSchema: z.ZodMiniEnum<
   typeof GetV1PostsIdentifierStatus
-> = z.enum(GetV1PostsIdentifierStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(GetV1PostsIdentifierStatus));
 
 /** @internal */
 export type GetV1PostsIdentifierRequest$Outbound = {
@@ -53,11 +54,13 @@ export type GetV1PostsIdentifierRequest$Outbound = {
 export const GetV1PostsIdentifierRequest$outboundSchema: z.ZodMiniType<
   GetV1PostsIdentifierRequest$Outbound,
   GetV1PostsIdentifierRequest
-> = z.object({
-  identifier: z.string(),
-  format: z.optional(models.ContentFormat$outboundSchema),
-  status: z._default(GetV1PostsIdentifierStatus$outboundSchema, "published"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: z.string(),
+    format: z.optional(models.ContentFormat$outboundSchema),
+    status: z._default(GetV1PostsIdentifierStatus$outboundSchema, "published"),
+  })
+);
 
 export function getV1PostsIdentifierRequestToJSON(
   getV1PostsIdentifierRequest: GetV1PostsIdentifierRequest,

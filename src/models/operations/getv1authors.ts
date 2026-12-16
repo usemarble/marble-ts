@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -34,10 +34,12 @@ export type GetV1AuthorsRequest$Outbound = {
 export const GetV1AuthorsRequest$outboundSchema: z.ZodMiniType<
   GetV1AuthorsRequest$Outbound,
   GetV1AuthorsRequest
-> = z.object({
-  limit: z._default(z.int(), 10),
-  page: z._default(z.int(), 1),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    limit: z._default(z.int(), 10),
+    page: z._default(z.int(), 1),
+  })
+);
 
 export function getV1AuthorsRequestToJSON(
   getV1AuthorsRequest: GetV1AuthorsRequest,
@@ -51,15 +53,17 @@ export function getV1AuthorsRequestToJSON(
 export const GetV1AuthorsResponse$inboundSchema: z.ZodMiniType<
   GetV1AuthorsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.AuthorsListResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.AuthorsListResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getV1AuthorsResponseFromJSON(

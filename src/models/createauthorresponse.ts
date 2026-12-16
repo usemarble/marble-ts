@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -27,15 +27,17 @@ export type CreateAuthorResponse = {
 export const CreateAuthorResponseAuthor$inboundSchema: z.ZodMiniType<
   CreateAuthorResponseAuthor,
   unknown
-> = z.object({
-  id: types.string(),
-  name: types.string(),
-  slug: types.string(),
-  bio: types.nullable(types.string()),
-  role: types.nullable(types.string()),
-  image: types.nullable(types.string()),
-  socials: z.array(Social$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    name: types.string(),
+    slug: types.string(),
+    bio: types.nullable(types.string()),
+    role: types.nullable(types.string()),
+    image: types.nullable(types.string()),
+    socials: z.array(Social$inboundSchema),
+  })
+);
 
 export function createAuthorResponseAuthorFromJSON(
   jsonString: string,
@@ -51,9 +53,11 @@ export function createAuthorResponseAuthorFromJSON(
 export const CreateAuthorResponse$inboundSchema: z.ZodMiniType<
   CreateAuthorResponse,
   unknown
-> = z.object({
-  author: z.lazy(() => CreateAuthorResponseAuthor$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    author: z.lazy(() => CreateAuthorResponseAuthor$inboundSchema),
+  })
+);
 
 export function createAuthorResponseFromJSON(
   jsonString: string,

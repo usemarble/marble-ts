@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetV1FieldsIdentifierRequest = {
   /**
@@ -20,9 +21,11 @@ export type GetV1FieldsIdentifierRequest$Outbound = {
 export const GetV1FieldsIdentifierRequest$outboundSchema: z.ZodMiniType<
   GetV1FieldsIdentifierRequest$Outbound,
   GetV1FieldsIdentifierRequest
-> = z.object({
-  identifier: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: z.string(),
+  })
+);
 
 export function getV1FieldsIdentifierRequestToJSON(
   getV1FieldsIdentifierRequest: GetV1FieldsIdentifierRequest,

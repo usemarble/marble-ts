@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -19,7 +20,7 @@ export type FieldType = OpenEnum<typeof FieldType>;
 
 /** @internal */
 export const FieldType$inboundSchema: z.ZodMiniType<FieldType, unknown> =
-  openEnums.inboundSchema(FieldType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(FieldType));
 /** @internal */
 export const FieldType$outboundSchema: z.ZodMiniType<string, FieldType> =
-  openEnums.outboundSchema(FieldType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(FieldType));

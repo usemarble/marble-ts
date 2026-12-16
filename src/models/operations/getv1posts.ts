@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -102,17 +102,16 @@ export type GetV1PostsResponse = {
 /** @internal */
 export const GetV1PostsOrder$outboundSchema: z.ZodMiniEnum<
   typeof GetV1PostsOrder
-> = z.enum(GetV1PostsOrder);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(GetV1PostsOrder));
 
 /** @internal */
-export const Featured$outboundSchema: z.ZodMiniEnum<typeof Featured> = z.enum(
-  Featured,
-);
+export const Featured$outboundSchema: z.ZodMiniEnum<typeof Featured> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Featured));
 
 /** @internal */
 export const GetV1PostsStatus$outboundSchema: z.ZodMiniEnum<
   typeof GetV1PostsStatus
-> = z.enum(GetV1PostsStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(GetV1PostsStatus));
 
 /** @internal */
 export type GetV1PostsRequest$Outbound = {
@@ -133,19 +132,21 @@ export type GetV1PostsRequest$Outbound = {
 export const GetV1PostsRequest$outboundSchema: z.ZodMiniType<
   GetV1PostsRequest$Outbound,
   GetV1PostsRequest
-> = z.object({
-  limit: z.optional(z.int()),
-  page: z.optional(z.int()),
-  order: z._default(GetV1PostsOrder$outboundSchema, "desc"),
-  categories: z.optional(z.array(z.string())),
-  excludeCategories: z.optional(z.array(z.string())),
-  tags: z.optional(z.array(z.string())),
-  excludeTags: z.optional(z.array(z.string())),
-  query: z.optional(z.string()),
-  format: z.optional(models.ContentFormat$outboundSchema),
-  featured: z.optional(Featured$outboundSchema),
-  status: z._default(GetV1PostsStatus$outboundSchema, "published"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    limit: z.optional(z.int()),
+    page: z.optional(z.int()),
+    order: z._default(GetV1PostsOrder$outboundSchema, "desc"),
+    categories: z.optional(z.array(z.string())),
+    excludeCategories: z.optional(z.array(z.string())),
+    tags: z.optional(z.array(z.string())),
+    excludeTags: z.optional(z.array(z.string())),
+    query: z.optional(z.string()),
+    format: z.optional(models.ContentFormat$outboundSchema),
+    featured: z.optional(Featured$outboundSchema),
+    status: z._default(GetV1PostsStatus$outboundSchema, "published"),
+  })
+);
 
 export function getV1PostsRequestToJSON(
   getV1PostsRequest: GetV1PostsRequest,
@@ -159,15 +160,17 @@ export function getV1PostsRequestToJSON(
 export const GetV1PostsResponse$inboundSchema: z.ZodMiniType<
   GetV1PostsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.PostsListResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.PostsListResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getV1PostsResponseFromJSON(

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as types from "../../types/primitives.js";
 import { MarbleError } from "./marbleerror.js";
 
@@ -31,20 +32,24 @@ export class ServerError extends MarbleError {
 }
 
 /** @internal */
-export const ServerError$inboundSchema: z.ZodMiniType<ServerError, unknown> = z
-  .pipe(
-    z.object({
-      error: types.string(),
-      message: types.optional(types.string()),
-      request$: z.custom<Request>(x => x instanceof Request),
-      response$: z.custom<Response>(x => x instanceof Response),
-      body$: z.string(),
-    }),
-    z.transform((v) => {
-      return new ServerError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    }),
+export const ServerError$inboundSchema: z.ZodMiniType<ServerError, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.pipe(
+      z.object({
+        error: types.string(),
+        message: types.optional(types.string()),
+        request$: z.custom<Request>(x => x instanceof Request),
+        response$: z.custom<Response>(x => x instanceof Response),
+        body$: z.string(),
+      }),
+      z.transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new ServerError(data, {
+          request: request$,
+          response: response$,
+          body: body$,
+        });
+      }),
+    )
   );

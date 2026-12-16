@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Post, Post$inboundSchema } from "./post.js";
@@ -14,9 +14,11 @@ export type PostResponse = {
 
 /** @internal */
 export const PostResponse$inboundSchema: z.ZodMiniType<PostResponse, unknown> =
-  z.object({
-    post: Post$inboundSchema,
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      post: Post$inboundSchema,
+    })
+  );
 
 export function postResponseFromJSON(
   jsonString: string,

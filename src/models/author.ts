@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -31,10 +31,12 @@ export type Author = {
 };
 
 /** @internal */
-export const AuthorCount$inboundSchema: z.ZodMiniType<AuthorCount, unknown> = z
-  .object({
-    posts: types.number(),
-  });
+export const AuthorCount$inboundSchema: z.ZodMiniType<AuthorCount, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      posts: types.number(),
+    })
+  );
 
 export function authorCountFromJSON(
   jsonString: string,
@@ -47,16 +49,19 @@ export function authorCountFromJSON(
 }
 
 /** @internal */
-export const Author$inboundSchema: z.ZodMiniType<Author, unknown> = z.object({
-  id: types.string(),
-  name: types.string(),
-  image: types.nullable(types.string()),
-  slug: types.string(),
-  bio: types.nullable(types.string()),
-  role: types.nullable(types.string()),
-  socials: z.array(Social$inboundSchema),
-  count: types.optional(z.lazy(() => AuthorCount$inboundSchema)),
-});
+export const Author$inboundSchema: z.ZodMiniType<Author, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.string(),
+      image: types.nullable(types.string()),
+      slug: types.string(),
+      bio: types.nullable(types.string()),
+      role: types.nullable(types.string()),
+      socials: z.array(Social$inboundSchema),
+      count: types.optional(z.lazy(() => AuthorCount$inboundSchema)),
+    })
+  );
 
 export function authorFromJSON(
   jsonString: string,

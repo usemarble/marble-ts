@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -29,15 +29,17 @@ export type CreatePostResponse = {
 export const CreatePostResponsePost$inboundSchema: z.ZodMiniType<
   CreatePostResponsePost,
   unknown
-> = z.object({
-  id: types.string(),
-  slug: types.string(),
-  title: types.string(),
-  status: types.string(),
-  featured: types.boolean(),
-  publishedAt: types.string(),
-  createdAt: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    slug: types.string(),
+    title: types.string(),
+    status: types.string(),
+    featured: types.boolean(),
+    publishedAt: types.string(),
+    createdAt: types.string(),
+  })
+);
 
 export function createPostResponsePostFromJSON(
   jsonString: string,
@@ -53,9 +55,11 @@ export function createPostResponsePostFromJSON(
 export const CreatePostResponse$inboundSchema: z.ZodMiniType<
   CreatePostResponse,
   unknown
-> = z.object({
-  post: z.lazy(() => CreatePostResponsePost$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    post: z.lazy(() => CreatePostResponsePost$inboundSchema),
+  })
+);
 
 export function createPostResponseFromJSON(
   jsonString: string,

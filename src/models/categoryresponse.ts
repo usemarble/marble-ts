@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { Category, Category$inboundSchema } from "./category.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -16,9 +16,11 @@ export type CategoryResponse = {
 export const CategoryResponse$inboundSchema: z.ZodMiniType<
   CategoryResponse,
   unknown
-> = z.object({
-  category: Category$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: Category$inboundSchema,
+  })
+);
 
 export function categoryResponseFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -16,12 +16,15 @@ export type TagRef = {
 };
 
 /** @internal */
-export const TagRef$inboundSchema: z.ZodMiniType<TagRef, unknown> = z.object({
-  id: types.string(),
-  name: types.string(),
-  slug: types.string(),
-  description: types.nullable(types.string()),
-});
+export const TagRef$inboundSchema: z.ZodMiniType<TagRef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.string(),
+      slug: types.string(),
+      description: types.nullable(types.string()),
+    })
+  );
 
 export function tagRefFromJSON(
   jsonString: string,

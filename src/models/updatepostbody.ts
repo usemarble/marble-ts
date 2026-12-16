@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { smartUnion } from "../types/smartUnion.js";
 
@@ -61,7 +62,7 @@ export type UpdatePostBody = {
 /** @internal */
 export const UpdatePostBodyStatus$outboundSchema: z.ZodMiniEnum<
   typeof UpdatePostBodyStatus
-> = z.enum(UpdatePostBodyStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(UpdatePostBodyStatus));
 
 /** @internal */
 export type UpdatePostBodyFields$Outbound =
@@ -75,13 +76,15 @@ export type UpdatePostBodyFields$Outbound =
 export const UpdatePostBodyFields$outboundSchema: z.ZodMiniType<
   UpdatePostBodyFields$Outbound,
   UpdatePostBodyFields
-> = smartUnion([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.array(z.string()),
-  z.any(),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(z.string()),
+    z.any(),
+  ])
+);
 
 export function updatePostBodyFieldsToJSON(
   updatePostBodyFields: UpdatePostBodyFields,
@@ -113,33 +116,37 @@ export type UpdatePostBody$Outbound = {
 export const UpdatePostBody$outboundSchema: z.ZodMiniType<
   UpdatePostBody$Outbound,
   UpdatePostBody
-> = z.object({
-  title: z.optional(z.string()),
-  content: z.optional(z.string()),
-  description: z.optional(z.string()),
-  slug: z.optional(z.string()),
-  categoryId: z.optional(z.string()),
-  status: z.optional(UpdatePostBodyStatus$outboundSchema),
-  tags: z.optional(z.array(z.string())),
-  authors: z.optional(z.array(z.string())),
-  featured: z.optional(z.boolean()),
-  coverImage: z.optional(z.nullable(z.string())),
-  publishedAt: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-  fields: z.optional(
-    z.record(
-      z.string(),
-      z.nullable(
-        smartUnion([
-          z.string(),
-          z.number(),
-          z.boolean(),
-          z.array(z.string()),
-          z.any(),
-        ]),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.optional(z.string()),
+    content: z.optional(z.string()),
+    description: z.optional(z.string()),
+    slug: z.optional(z.string()),
+    categoryId: z.optional(z.string()),
+    status: z.optional(UpdatePostBodyStatus$outboundSchema),
+    tags: z.optional(z.array(z.string())),
+    authors: z.optional(z.array(z.string())),
+    featured: z.optional(z.boolean()),
+    coverImage: z.optional(z.nullable(z.string())),
+    publishedAt: z.optional(
+      z.pipe(z.date(), z.transform(v => v.toISOString())),
+    ),
+    fields: z.optional(
+      z.record(
+        z.string(),
+        z.nullable(
+          smartUnion([
+            z.string(),
+            z.number(),
+            z.boolean(),
+            z.array(z.string()),
+            z.any(),
+          ]),
+        ),
       ),
     ),
-  ),
-});
+  })
+);
 
 export function updatePostBodyToJSON(updatePostBody: UpdatePostBody): string {
   return JSON.stringify(UpdatePostBody$outboundSchema.parse(updatePostBody));

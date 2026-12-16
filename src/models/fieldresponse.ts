@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Field, Field$inboundSchema } from "./field.js";
@@ -16,9 +16,11 @@ export type FieldResponse = {
 export const FieldResponse$inboundSchema: z.ZodMiniType<
   FieldResponse,
   unknown
-> = z.object({
-  field: Field$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    field: Field$inboundSchema,
+  })
+);
 
 export function fieldResponseFromJSON(
   jsonString: string,

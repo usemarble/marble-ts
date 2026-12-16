@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type PatchV1TagsIdentifierRequest = {
@@ -23,10 +24,12 @@ export type PatchV1TagsIdentifierRequest$Outbound = {
 export const PatchV1TagsIdentifierRequest$outboundSchema: z.ZodMiniType<
   PatchV1TagsIdentifierRequest$Outbound,
   PatchV1TagsIdentifierRequest
-> = z.object({
-  identifier: z.string(),
-  body: models.UpdateTagBody$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: z.string(),
+    body: models.UpdateTagBody$outboundSchema,
+  })
+);
 
 export function patchV1TagsIdentifierRequestToJSON(
   patchV1TagsIdentifierRequest: PatchV1TagsIdentifierRequest,

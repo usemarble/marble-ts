@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { Author, Author$inboundSchema } from "./author.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -18,10 +18,12 @@ export type AuthorsListResponse = {
 export const AuthorsListResponse$inboundSchema: z.ZodMiniType<
   AuthorsListResponse,
   unknown
-> = z.object({
-  authors: z.array(Author$inboundSchema),
-  pagination: Pagination$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authors: z.array(Author$inboundSchema),
+    pagination: Pagination$inboundSchema,
+  })
+);
 
 export function authorsListResponseFromJSON(
   jsonString: string,

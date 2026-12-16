@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type UpdateCategoryBody = {
   name?: string | undefined;
@@ -21,11 +22,13 @@ export type UpdateCategoryBody$Outbound = {
 export const UpdateCategoryBody$outboundSchema: z.ZodMiniType<
   UpdateCategoryBody$Outbound,
   UpdateCategoryBody
-> = z.object({
-  name: z.optional(z.string()),
-  slug: z.optional(z.string()),
-  description: z.optional(z.nullable(z.string())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.optional(z.string()),
+    slug: z.optional(z.string()),
+    description: z.optional(z.nullable(z.string())),
+  })
+);
 
 export function updateCategoryBodyToJSON(
   updateCategoryBody: UpdateCategoryBody,

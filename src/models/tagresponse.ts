@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Tag, Tag$inboundSchema } from "./tag.js";
@@ -13,10 +13,12 @@ export type TagResponse = {
 };
 
 /** @internal */
-export const TagResponse$inboundSchema: z.ZodMiniType<TagResponse, unknown> = z
-  .object({
-    tag: Tag$inboundSchema,
-  });
+export const TagResponse$inboundSchema: z.ZodMiniType<TagResponse, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      tag: Tag$inboundSchema,
+    })
+  );
 
 export function tagResponseFromJSON(
   jsonString: string,

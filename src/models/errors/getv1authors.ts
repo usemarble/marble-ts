@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { smartUnion } from "../../types/smartUnion.js";
 import { ErrorT, ErrorT$inboundSchema } from "./error.js";
@@ -22,7 +22,9 @@ export type GetV1AuthorsBadRequest = ErrorT | PageNotFoundError;
 export const GetV1AuthorsBadRequest$inboundSchema: z.ZodMiniType<
   GetV1AuthorsBadRequest,
   unknown
-> = smartUnion([ErrorT$inboundSchema, PageNotFoundError$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([ErrorT$inboundSchema, PageNotFoundError$inboundSchema])
+);
 
 export function getV1AuthorsBadRequestFromJSON(
   jsonString: string,

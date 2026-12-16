@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type DeleteV1MediaIdRequest = {
   /**
@@ -20,9 +21,11 @@ export type DeleteV1MediaIdRequest$Outbound = {
 export const DeleteV1MediaIdRequest$outboundSchema: z.ZodMiniType<
   DeleteV1MediaIdRequest$Outbound,
   DeleteV1MediaIdRequest
-> = z.object({
-  id: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+  })
+);
 
 export function deleteV1MediaIdRequestToJSON(
   deleteV1MediaIdRequest: DeleteV1MediaIdRequest,
