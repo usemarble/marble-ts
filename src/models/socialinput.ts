@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 
 export const Platform = {
@@ -27,9 +28,8 @@ export type SocialInput = {
 };
 
 /** @internal */
-export const Platform$outboundSchema: z.ZodMiniEnum<typeof Platform> = z.enum(
-  Platform,
-);
+export const Platform$outboundSchema: z.ZodMiniEnum<typeof Platform> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Platform));
 
 /** @internal */
 export type SocialInput$Outbound = {
@@ -41,10 +41,12 @@ export type SocialInput$Outbound = {
 export const SocialInput$outboundSchema: z.ZodMiniType<
   SocialInput$Outbound,
   SocialInput
-> = z.object({
-  platform: Platform$outboundSchema,
-  url: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    platform: Platform$outboundSchema,
+    url: z.string(),
+  })
+);
 
 export function socialInputToJSON(socialInput: SocialInput): string {
   return JSON.stringify(SocialInput$outboundSchema.parse(socialInput));

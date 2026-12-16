@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 
 /**
@@ -19,4 +20,4 @@ export type ContentFormat = ClosedEnum<typeof ContentFormat>;
 
 /** @internal */
 export const ContentFormat$outboundSchema: z.ZodMiniEnum<typeof ContentFormat> =
-  z.enum(ContentFormat);
+  /* @__PURE__ */ lazySchema$(() => z.enum(ContentFormat));

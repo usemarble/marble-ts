@@ -1,9 +1,9 @@
-speakeasyVersion: 1.805.0
+speakeasyVersion: 1.814.4
 sources:
     Marble API:
         sourceNamespace: marble-api
-        sourceRevisionDigest: sha256:31edaa75cd2d539557978c077fb827a239ec93805f6c914a5d80185ac074e7b6
-        sourceBlobDigest: sha256:68399bfeb7956905c1586a7657f57257012a3270b71527d6dbd56699d03e0694
+        sourceRevisionDigest: sha256:04c1eae62b6fb9a677404ce22da00287d9b2cd8be52006f874f37c3db821740c
+        sourceBlobDigest: sha256:538735e4eaf5e0c2a75c321778b1139de1919fc0e21480a328a0c481cf9772bc
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     marble:
         source: Marble API
         sourceNamespace: marble-api
-        sourceRevisionDigest: sha256:31edaa75cd2d539557978c077fb827a239ec93805f6c914a5d80185ac074e7b6
-        sourceBlobDigest: sha256:68399bfeb7956905c1586a7657f57257012a3270b71527d6dbd56699d03e0694
+        sourceRevisionDigest: sha256:04c1eae62b6fb9a677404ce22da00287d9b2cd8be52006f874f37c3db821740c
+        sourceBlobDigest: sha256:538735e4eaf5e0c2a75c321778b1139de1919fc0e21480a328a0c481cf9772bc
         codeSamplesNamespace: marble-api-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:11af9e67f32f13543a9a0c481ee5e917a4422fa96cd55208bd039d881bc62a71
+        codeSamplesRevisionDigest: sha256:cd50d5d8fa009c676ddf80b4c48b680669d9a17a29c6350f07ed7f6d75baabb7
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

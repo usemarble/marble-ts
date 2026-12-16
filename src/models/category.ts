@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -30,9 +30,11 @@ export type Category = {
 export const CategoryCount$inboundSchema: z.ZodMiniType<
   CategoryCount,
   unknown
-> = z.object({
-  posts: types.number(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    posts: types.number(),
+  })
+);
 
 export function categoryCountFromJSON(
   jsonString: string,
@@ -45,14 +47,16 @@ export function categoryCountFromJSON(
 }
 
 /** @internal */
-export const Category$inboundSchema: z.ZodMiniType<Category, unknown> = z
-  .object({
-    id: types.string(),
-    name: types.string(),
-    slug: types.string(),
-    description: types.nullable(types.string()),
-    count: z.lazy(() => CategoryCount$inboundSchema),
-  });
+export const Category$inboundSchema: z.ZodMiniType<Category, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.string(),
+      slug: types.string(),
+      description: types.nullable(types.string()),
+      count: z.lazy(() => CategoryCount$inboundSchema),
+    })
+  );
 
 export function categoryFromJSON(
   jsonString: string,

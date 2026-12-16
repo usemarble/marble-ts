@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { smartUnion } from "../types/smartUnion.js";
 
@@ -61,7 +62,7 @@ export type CreatePostBody = {
 /** @internal */
 export const CreatePostBodyStatus$outboundSchema: z.ZodMiniEnum<
   typeof CreatePostBodyStatus
-> = z.enum(CreatePostBodyStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(CreatePostBodyStatus));
 
 /** @internal */
 export type CreatePostBodyFields$Outbound =
@@ -75,13 +76,15 @@ export type CreatePostBodyFields$Outbound =
 export const CreatePostBodyFields$outboundSchema: z.ZodMiniType<
   CreatePostBodyFields$Outbound,
   CreatePostBodyFields
-> = smartUnion([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.array(z.string()),
-  z.any(),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(z.string()),
+    z.any(),
+  ])
+);
 
 export function createPostBodyFieldsToJSON(
   createPostBodyFields: CreatePostBodyFields,
@@ -113,33 +116,37 @@ export type CreatePostBody$Outbound = {
 export const CreatePostBody$outboundSchema: z.ZodMiniType<
   CreatePostBody$Outbound,
   CreatePostBody
-> = z.object({
-  title: z.string(),
-  content: z.string(),
-  description: z.string(),
-  slug: z.string(),
-  categoryId: z.string(),
-  status: CreatePostBodyStatus$outboundSchema,
-  tags: z.optional(z.array(z.string())),
-  authors: z.optional(z.array(z.string())),
-  featured: z._default(z.boolean(), false),
-  coverImage: z.optional(z.nullable(z.string())),
-  publishedAt: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-  fields: z.optional(
-    z.record(
-      z.string(),
-      z.nullable(
-        smartUnion([
-          z.string(),
-          z.number(),
-          z.boolean(),
-          z.array(z.string()),
-          z.any(),
-        ]),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string(),
+    content: z.string(),
+    description: z.string(),
+    slug: z.string(),
+    categoryId: z.string(),
+    status: CreatePostBodyStatus$outboundSchema,
+    tags: z.optional(z.array(z.string())),
+    authors: z.optional(z.array(z.string())),
+    featured: z._default(z.boolean(), false),
+    coverImage: z.optional(z.nullable(z.string())),
+    publishedAt: z.optional(
+      z.pipe(z.date(), z.transform(v => v.toISOString())),
+    ),
+    fields: z.optional(
+      z.record(
+        z.string(),
+        z.nullable(
+          smartUnion([
+            z.string(),
+            z.number(),
+            z.boolean(),
+            z.array(z.string()),
+            z.any(),
+          ]),
+        ),
       ),
     ),
-  ),
-});
+  })
+);
 
 export function createPostBodyToJSON(createPostBody: CreatePostBody): string {
   return JSON.stringify(CreatePostBody$outboundSchema.parse(createPostBody));

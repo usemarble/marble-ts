@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import {
   FieldOptionInput,
   FieldOptionInput$Outbound,
@@ -36,14 +37,16 @@ export type CreateFieldBody$Outbound = {
 export const CreateFieldBody$outboundSchema: z.ZodMiniType<
   CreateFieldBody$Outbound,
   CreateFieldBody
-> = z.object({
-  key: z.string(),
-  name: z.string(),
-  description: z.optional(z.string()),
-  type: FieldType$outboundSchema,
-  required: z.optional(z.boolean()),
-  options: z.optional(z.array(FieldOptionInput$outboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string(),
+    name: z.string(),
+    description: z.optional(z.string()),
+    type: FieldType$outboundSchema,
+    required: z.optional(z.boolean()),
+    options: z.optional(z.array(FieldOptionInput$outboundSchema)),
+  })
+);
 
 export function createFieldBodyToJSON(
   createFieldBody: CreateFieldBody,

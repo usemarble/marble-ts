@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import {
   SocialInput,
   SocialInput$Outbound,
@@ -37,15 +38,17 @@ export type CreateAuthorBody$Outbound = {
 export const CreateAuthorBody$outboundSchema: z.ZodMiniType<
   CreateAuthorBody$Outbound,
   CreateAuthorBody
-> = z.object({
-  name: z.string(),
-  slug: z.string(),
-  bio: z.optional(z.nullable(z.string())),
-  role: z.optional(z.nullable(z.string())),
-  email: z.optional(z.nullable(z.string())),
-  image: z.optional(z.nullable(z.string())),
-  socials: z.optional(z.array(SocialInput$outboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    slug: z.string(),
+    bio: z.optional(z.nullable(z.string())),
+    role: z.optional(z.nullable(z.string())),
+    email: z.optional(z.nullable(z.string())),
+    image: z.optional(z.nullable(z.string())),
+    socials: z.optional(z.array(SocialInput$outboundSchema)),
+  })
+);
 
 export function createAuthorBodyToJSON(
   createAuthorBody: CreateAuthorBody,

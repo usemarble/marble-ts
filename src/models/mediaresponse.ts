@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Media, Media$inboundSchema } from "./media.js";
@@ -16,9 +16,11 @@ export type MediaResponse = {
 export const MediaResponse$inboundSchema: z.ZodMiniType<
   MediaResponse,
   unknown
-> = z.object({
-  media: Media$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    media: Media$inboundSchema,
+  })
+);
 
 export function mediaResponseFromJSON(
   jsonString: string,

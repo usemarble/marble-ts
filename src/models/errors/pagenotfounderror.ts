@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 import { MarbleError } from "./marbleerror.js";
 
@@ -38,19 +39,23 @@ export class PageNotFoundError extends MarbleError {
 export const PageNotFoundError$inboundSchema: z.ZodMiniType<
   PageNotFoundError,
   unknown
-> = z.pipe(
-  z.object({
-    error: models.ErrorT$inboundSchema,
-    details: z.lazy(() => models.Details$inboundSchema),
-    request$: z.custom<Request>(x => x instanceof Request),
-    response$: z.custom<Response>(x => x instanceof Response),
-    body$: z.string(),
-  }),
-  z.transform((v) => {
-    return new PageNotFoundError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      error: models.ErrorT$inboundSchema,
+      details: z.lazy(() => models.Details$inboundSchema),
+      request$: z.custom<Request>(x => x instanceof Request),
+      response$: z.custom<Response>(x => x instanceof Response),
+      body$: z.string(),
+    }),
+    z.transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new PageNotFoundError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    }),
+  )
 );

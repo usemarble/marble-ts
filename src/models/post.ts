@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -47,17 +47,19 @@ export type Post = {
 
 /** @internal */
 export const PostStatus$inboundSchema: z.ZodMiniType<PostStatus, unknown> =
-  openEnums.inboundSchema(PostStatus);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PostStatus));
 
 /** @internal */
 export const PostFields$inboundSchema: z.ZodMiniType<PostFields, unknown> =
-  smartUnion([
-    types.string(),
-    types.number(),
-    types.boolean(),
-    z.array(types.string()),
-    z.any(),
-  ]);
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([
+      types.string(),
+      types.number(),
+      types.boolean(),
+      z.array(types.string()),
+      z.any(),
+    ])
+  );
 
 export function postFieldsFromJSON(
   jsonString: string,
@@ -70,33 +72,36 @@ export function postFieldsFromJSON(
 }
 
 /** @internal */
-export const Post$inboundSchema: z.ZodMiniType<Post, unknown> = z.object({
-  id: types.string(),
-  slug: types.string(),
-  title: types.string(),
-  status: PostStatus$inboundSchema,
-  featured: types.boolean(),
-  coverImage: types.nullable(types.string()),
-  description: types.string(),
-  publishedAt: types.date(),
-  updatedAt: types.date(),
-  authors: z.array(AuthorRef$inboundSchema),
-  category: CategoryRef$inboundSchema,
-  tags: z.array(TagRef$inboundSchema),
-  fields: z.record(
-    z.string(),
-    types.nullable(
-      smartUnion([
-        types.string(),
-        types.number(),
-        types.boolean(),
-        z.array(types.string()),
-        z.any(),
-      ]),
-    ),
-  ),
-  content: types.string(),
-});
+export const Post$inboundSchema: z.ZodMiniType<Post, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      slug: types.string(),
+      title: types.string(),
+      status: PostStatus$inboundSchema,
+      featured: types.boolean(),
+      coverImage: types.nullable(types.string()),
+      description: types.string(),
+      publishedAt: types.date(),
+      updatedAt: types.date(),
+      authors: z.array(AuthorRef$inboundSchema),
+      category: CategoryRef$inboundSchema,
+      tags: z.array(TagRef$inboundSchema),
+      fields: z.record(
+        z.string(),
+        types.nullable(
+          smartUnion([
+            types.string(),
+            types.number(),
+            types.boolean(),
+            z.array(types.string()),
+            z.any(),
+          ]),
+        ),
+      ),
+      content: types.string(),
+    })
+  );
 
 export function postFromJSON(
   jsonString: string,

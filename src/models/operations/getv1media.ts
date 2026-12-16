@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -64,12 +64,13 @@ export type GetV1MediaResponse = {
 };
 
 /** @internal */
-export const Type$outboundSchema: z.ZodMiniEnum<typeof Type> = z.enum(Type);
+export const Type$outboundSchema: z.ZodMiniEnum<typeof Type> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Type));
 
 /** @internal */
 export const GetV1MediaOrder$outboundSchema: z.ZodMiniEnum<
   typeof GetV1MediaOrder
-> = z.enum(GetV1MediaOrder);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(GetV1MediaOrder));
 
 /** @internal */
 export type GetV1MediaRequest$Outbound = {
@@ -84,13 +85,15 @@ export type GetV1MediaRequest$Outbound = {
 export const GetV1MediaRequest$outboundSchema: z.ZodMiniType<
   GetV1MediaRequest$Outbound,
   GetV1MediaRequest
-> = z.object({
-  limit: z._default(z.int(), 10),
-  page: z._default(z.int(), 1),
-  query: z.optional(z.string()),
-  type: z.optional(Type$outboundSchema),
-  order: z._default(GetV1MediaOrder$outboundSchema, "desc"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    limit: z._default(z.int(), 10),
+    page: z._default(z.int(), 1),
+    query: z.optional(z.string()),
+    type: z.optional(Type$outboundSchema),
+    order: z._default(GetV1MediaOrder$outboundSchema, "desc"),
+  })
+);
 
 export function getV1MediaRequestToJSON(
   getV1MediaRequest: GetV1MediaRequest,
@@ -104,15 +107,17 @@ export function getV1MediaRequestToJSON(
 export const GetV1MediaResponse$inboundSchema: z.ZodMiniType<
   GetV1MediaResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.MediaListResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.MediaListResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getV1MediaResponseFromJSON(

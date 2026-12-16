@@ -1334,6 +1334,93 @@ components:
               label: "Developers"
             - value: "founders"
               label: "Founders"
+    SubmitFeedbackResponse:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          example: "cryitfjp5678mn09qrstuvwx"
+        received:
+          type: "boolean"
+          enum:
+            - true
+      required:
+        - "id"
+        - "received"
+    FeedbackRateLimited:
+      type: "object"
+      properties:
+        error:
+          type: "string"
+          example: "Too many feedback reports"
+        message:
+          type: "string"
+      required:
+        - "error"
+        - "message"
+    SubmitFeedbackBody:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+          minLength: 10
+          maxLength: 4000
+          description: "What went wrong or could be better: the goal, what was tried and what happened."
+          example: "create_post returned 400 for a scheduled post with publishedAt 2027-01-05T09:00:00. The error didn't say which field was wrong."
+        kind:
+          type: "string"
+          enum:
+            - "bug"
+            - "missing"
+            - "confusing"
+            - "idea"
+          description: "bug: something broke. missing: a capability Marble lacks. confusing: docs, errors or behavior were unclear. idea: a suggestion."
+        impact:
+          type: "string"
+          enum:
+            - "blocked"
+            - "worked_around"
+            - "friction"
+          description: "blocked: the task couldn't be finished. worked_around: it was finished another way. friction: it worked but was harder than it should be."
+        task:
+          type: "string"
+          minLength: 1
+          maxLength: 500
+          description: "The user's goal, in a short phrase."
+        toolName:
+          type: "string"
+          minLength: 1
+          maxLength: 100
+          description: "The MCP tool or API route involved."
+        error:
+          type: "string"
+          minLength: 1
+          maxLength: 2000
+          description: "The error text Marble returned, if any."
+        clientName:
+          type: "string"
+          minLength: 1
+          maxLength: 100
+          description: "The agent or MCP client's name."
+        clientVersion:
+          type: "string"
+          minLength: 1
+          maxLength: 50
+          description: "The agent or MCP client's version."
+        serverVersion:
+          type: "string"
+          minLength: 1
+          maxLength: 50
+          description: "The Marble MCP server's version."
+        source:
+          type: "string"
+          enum:
+            - "mcp"
+            - "api"
+          description: "mcp when sent by Marble's MCP server, api otherwise. Defaults to api."
+      required:
+        - "message"
+        - "kind"
   parameters: {}
 paths:
   /v1/posts:
@@ -2875,3 +2962,47 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerError"
       x-speakeasy-name-override: delete
+  /v1/feedback:
+    post:
+      tags:
+        - "Feedback"
+      summary: "Send feedback"
+      description: "Report a bug, a missing capability or something confusing about Marble. Meant for agents working through the MCP server. Requires a private API key or an MCP sign-in. Leave out secrets and personal data."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitFeedbackBody"
+      responses:
+        "201":
+          description: "Feedback received"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmitFeedbackResponse"
+        "400":
+          description: "Invalid request body"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Public API key used"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Forbidden"
+        "429":
+          description: "Hourly feedback limit reached for this workspace"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackRateLimited"
+        "500":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerError"
+      x-speakeasy-ignore: true

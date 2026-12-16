@@ -13,8 +13,14 @@ export interface Env {
 export const envSchema: z.ZodMiniType<Env, unknown> = z.object({
   MARBLE_API_KEY: z.optional(z.string()),
 
-  MARBLE_DEBUG: z.optional(z.coerce.boolean()),
+  MARBLE_DEBUG: z.optional(z.pipe(z.unknown(), z.transform(parseEnvFlag))),
 });
+
+function parseEnvFlag(value: unknown): boolean {
+  return ["true", "1", "yes", "on"].includes(
+    String(value).trim().toLowerCase(),
+  );
+}
 
 /**
  * Checks for the existence of the Deno global object to determine the environment.

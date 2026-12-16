@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type DeleteV1TagsIdentifierRequest = {
   /**
@@ -20,9 +21,11 @@ export type DeleteV1TagsIdentifierRequest$Outbound = {
 export const DeleteV1TagsIdentifierRequest$outboundSchema: z.ZodMiniType<
   DeleteV1TagsIdentifierRequest$Outbound,
   DeleteV1TagsIdentifierRequest
-> = z.object({
-  identifier: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: z.string(),
+  })
+);
 
 export function deleteV1TagsIdentifierRequestToJSON(
   deleteV1TagsIdentifierRequest: DeleteV1TagsIdentifierRequest,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -29,15 +29,17 @@ export type UpdatePostResponse = {
 export const UpdatePostResponsePost$inboundSchema: z.ZodMiniType<
   UpdatePostResponsePost,
   unknown
-> = z.object({
-  id: types.string(),
-  slug: types.string(),
-  title: types.string(),
-  status: types.string(),
-  featured: types.boolean(),
-  publishedAt: types.string(),
-  updatedAt: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+    slug: types.string(),
+    title: types.string(),
+    status: types.string(),
+    featured: types.boolean(),
+    publishedAt: types.string(),
+    updatedAt: types.string(),
+  })
+);
 
 export function updatePostResponsePostFromJSON(
   jsonString: string,
@@ -53,9 +55,11 @@ export function updatePostResponsePostFromJSON(
 export const UpdatePostResponse$inboundSchema: z.ZodMiniType<
   UpdatePostResponse,
   unknown
-> = z.object({
-  post: z.lazy(() => UpdatePostResponsePost$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    post: z.lazy(() => UpdatePostResponsePost$inboundSchema),
+  })
+);
 
 export function updatePostResponseFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
@@ -21,16 +21,18 @@ export type Details = {
 };
 
 /** @internal */
-export const ErrorT$inboundSchema: z.ZodMiniEnum<typeof ErrorT> = z.enum(
-  ErrorT,
-);
+export const ErrorT$inboundSchema: z.ZodMiniEnum<typeof ErrorT> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(ErrorT));
 
 /** @internal */
-export const Details$inboundSchema: z.ZodMiniType<Details, unknown> = z.object({
-  message: types.string(),
-  totalPages: types.number(),
-  requestedPage: types.number(),
-});
+export const Details$inboundSchema: z.ZodMiniType<Details, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      message: types.string(),
+      totalPages: types.number(),
+      requestedPage: types.number(),
+    })
+  );
 
 export function detailsFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -32,21 +32,24 @@ export type Media = {
 };
 
 /** @internal */
-export const Media$inboundSchema: z.ZodMiniType<Media, unknown> = z.object({
-  id: types.string(),
-  name: types.string(),
-  url: types.string(),
-  alt: types.nullable(types.string()),
-  size: types.number(),
-  mimeType: types.nullable(types.string()),
-  width: types.nullable(types.number()),
-  height: types.nullable(types.number()),
-  duration: types.nullable(types.number()),
-  blurHash: types.nullable(types.string()),
-  type: MediaType$inboundSchema,
-  createdAt: types.date(),
-  updatedAt: types.date(),
-});
+export const Media$inboundSchema: z.ZodMiniType<Media, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.string(),
+      url: types.string(),
+      alt: types.nullable(types.string()),
+      size: types.number(),
+      mimeType: types.nullable(types.string()),
+      width: types.nullable(types.number()),
+      height: types.nullable(types.number()),
+      duration: types.nullable(types.number()),
+      blurHash: types.nullable(types.string()),
+      type: MediaType$inboundSchema,
+      createdAt: types.date(),
+      updatedAt: types.date(),
+    })
+  );
 
 export function mediaFromJSON(
   jsonString: string,

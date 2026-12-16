@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -24,18 +24,21 @@ export type Field = {
 };
 
 /** @internal */
-export const Field$inboundSchema: z.ZodMiniType<Field, unknown> = z.object({
-  id: types.string(),
-  key: types.string(),
-  name: types.string(),
-  description: types.nullable(types.string()),
-  type: FieldType$inboundSchema,
-  required: types.boolean(),
-  position: types.number(),
-  options: z.array(FieldOption$inboundSchema),
-  createdAt: types.date(),
-  updatedAt: types.date(),
-});
+export const Field$inboundSchema: z.ZodMiniType<Field, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      key: types.string(),
+      name: types.string(),
+      description: types.nullable(types.string()),
+      type: FieldType$inboundSchema,
+      required: types.boolean(),
+      position: types.number(),
+      options: z.array(FieldOption$inboundSchema),
+      createdAt: types.date(),
+      updatedAt: types.date(),
+    })
+  );
 
 export function fieldFromJSON(
   jsonString: string,

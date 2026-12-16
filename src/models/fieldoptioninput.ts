@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type FieldOptionInput = {
   value: string;
@@ -19,10 +20,12 @@ export type FieldOptionInput$Outbound = {
 export const FieldOptionInput$outboundSchema: z.ZodMiniType<
   FieldOptionInput$Outbound,
   FieldOptionInput
-> = z.object({
-  value: z.string(),
-  label: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    value: z.string(),
+    label: z.string(),
+  })
+);
 
 export function fieldOptionInputToJSON(
   fieldOptionInput: FieldOptionInput,

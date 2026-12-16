@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -18,15 +18,17 @@ export type Pagination = {
 };
 
 /** @internal */
-export const Pagination$inboundSchema: z.ZodMiniType<Pagination, unknown> = z
-  .object({
-    limit: types.number(),
-    currentPage: types.number(),
-    nextPage: types.nullable(types.number()),
-    previousPage: types.nullable(types.number()),
-    totalPages: types.number(),
-    totalItems: types.number(),
-  });
+export const Pagination$inboundSchema: z.ZodMiniType<Pagination, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      limit: types.number(),
+      currentPage: types.number(),
+      nextPage: types.nullable(types.number()),
+      previousPage: types.nullable(types.number()),
+      totalPages: types.number(),
+      totalItems: types.number(),
+    })
+  );
 
 export function paginationFromJSON(
   jsonString: string,

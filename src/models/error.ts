@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -14,10 +14,13 @@ export type Detail = {
 };
 
 /** @internal */
-export const Detail$inboundSchema: z.ZodMiniType<Detail, unknown> = z.object({
-  field: types.string(),
-  message: types.string(),
-});
+export const Detail$inboundSchema: z.ZodMiniType<Detail, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      field: types.string(),
+      message: types.string(),
+    })
+  );
 
 export function detailFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -27,10 +27,12 @@ export type Tag = {
 };
 
 /** @internal */
-export const TagCount$inboundSchema: z.ZodMiniType<TagCount, unknown> = z
-  .object({
-    posts: types.number(),
-  });
+export const TagCount$inboundSchema: z.ZodMiniType<TagCount, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      posts: types.number(),
+    })
+  );
 
 export function tagCountFromJSON(
   jsonString: string,
@@ -43,13 +45,16 @@ export function tagCountFromJSON(
 }
 
 /** @internal */
-export const Tag$inboundSchema: z.ZodMiniType<Tag, unknown> = z.object({
-  id: types.string(),
-  name: types.string(),
-  slug: types.string(),
-  description: types.nullable(types.string()),
-  count: z.lazy(() => TagCount$inboundSchema),
-});
+export const Tag$inboundSchema: z.ZodMiniType<Tag, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+      name: types.string(),
+      slug: types.string(),
+      description: types.nullable(types.string()),
+      count: z.lazy(() => TagCount$inboundSchema),
+    })
+  );
 
 export function tagFromJSON(
   jsonString: string,

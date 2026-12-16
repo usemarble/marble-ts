@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type UpdateMediaBody = {
   name?: string | undefined;
@@ -19,10 +20,12 @@ export type UpdateMediaBody$Outbound = {
 export const UpdateMediaBody$outboundSchema: z.ZodMiniType<
   UpdateMediaBody$Outbound,
   UpdateMediaBody
-> = z.object({
-  name: z.optional(z.string()),
-  alt: z.optional(z.nullable(z.string())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.optional(z.string()),
+    alt: z.optional(z.nullable(z.string())),
+  })
+);
 
 export function updateMediaBodyToJSON(
   updateMediaBody: UpdateMediaBody,
