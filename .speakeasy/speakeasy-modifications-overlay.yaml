@@ -358,3 +358,6 @@ actions:
       created_at: 1781926171005
       reviewed_at: 1781926171005
       type: method-name
+  - target: $["paths"]["/v1/feedback"]["post"]
+    update:
+      x-speakeasy-ignore: true
