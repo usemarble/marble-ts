@@ -1142,6 +1142,85 @@ components:
         alt:
           type: "string"
           example: "Dashboard screenshot"
+    InitiateMediaUploadResponse:
+      type: "object"
+      properties:
+        upload:
+          type: "object"
+          properties:
+            url:
+              type: "string"
+              format: "uri"
+              description: "Signed URL. PUT the raw file bytes here before it expires."
+            method:
+              type: "string"
+              enum:
+                - "PUT"
+              title: MediaUploadMethod
+            headers:
+              type: "object"
+              additionalProperties:
+                type: "string"
+              example:
+                Content-Type: "image/png"
+              description: "Headers the PUT request must send, exactly as given."
+            token:
+              type: "string"
+              description: "Pass this to the complete endpoint after the PUT."
+            expiresAt:
+              type: "string"
+              format: "date-time"
+              example: "2026-12-17T10:10:00Z"
+          required:
+            - "url"
+            - "method"
+            - "headers"
+            - "token"
+            - "expiresAt"
+          title: MediaUploadTarget
+      required:
+        - "upload"
+    InitiateMediaUploadBody:
+      type: "object"
+      properties:
+        contentType:
+          type: "string"
+          minLength: 1
+          example: "image/png"
+          description: "MIME type of the file. Send the same value as the Content-Type header when you PUT the file."
+        size:
+          type: "integer"
+          minimum: 0
+          exclusiveMinimum: true
+          example: 482133
+          description: "Exact file size in bytes. The PUT must send this many bytes. Maximum: 250 MiB."
+        name:
+          type: "string"
+          minLength: 1
+          maxLength: 255
+          example: "Hero image"
+          description: "Display name for the media asset."
+      required:
+        - "contentType"
+        - "size"
+    CompleteMediaUploadBody:
+      type: "object"
+      properties:
+        token:
+          type: "string"
+          minLength: 1
+          description: "The token returned by the initiate endpoint."
+        name:
+          type: "string"
+          minLength: 1
+          maxLength: 255
+          example: "Hero image"
+          description: "Display name. Overrides the name given at initiation."
+        alt:
+          type: "string"
+          example: "Dashboard screenshot"
+      required:
+        - "token"
     FieldsListResponse:
       type: "object"
       properties:
@@ -2766,6 +2845,94 @@ paths:
               schema:
                 $ref: "#/components/schemas/ServerError"
       x-speakeasy-name-override: upload
+  /v1/media/upload/initiate:
+    post:
+      tags:
+        - "Media"
+      summary: "Start a direct media upload"
+      description: "Get a signed URL to PUT a file straight to storage, for images, audio and video up to 250 MiB. The PUT must send exactly `size` bytes with the returned headers; storage refuses any other length, and the URL can only create the file, not replace it. Then call the complete endpoint with the token. The URL expires after 10 minutes. Documents such as PDFs use the multipart upload endpoint. Requires a private API key."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InitiateMediaUploadBody"
+      responses:
+        "201":
+          description: "Signed upload URL created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InitiateMediaUploadResponse"
+        "400":
+          description: "Unsupported file type or size"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Public API key used, or media storage limit reached"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Forbidden"
+        "429":
+          description: "Too many uploads"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerError"
+      x-speakeasy-name-override: initiateUpload
+  /v1/media/upload/complete:
+    post:
+      tags:
+        - "Media"
+      summary: "Complete a direct media upload"
+      description: "Check the file sent to the signed URL and create the media asset. Safe to retry. Requires a private API key."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompleteMediaUploadBody"
+      responses:
+        "201":
+          description: "Media asset created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MediaResponse"
+        "400":
+          description: "Invalid or expired token, or the uploaded file does not match it"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Public API key used, or media storage limit reached"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Forbidden"
+        "404":
+          description: "No file was uploaded to the signed URL"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+        "500":
+          description: "Server error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerError"
+      x-speakeasy-name-override: completeUpload
   /v1/fields:
     get:
       tags:

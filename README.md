@@ -227,6 +227,8 @@ run();
 * [update](docs/sdks/media/README.md#update) - Update media asset
 * [delete](docs/sdks/media/README.md#delete) - Delete media asset
 * [upload](docs/sdks/media/README.md#upload) - Upload media asset
+* [initiateUpload](docs/sdks/media/README.md#initiateupload) - Start a direct media upload
+* [completeUpload](docs/sdks/media/README.md#completeupload) - Complete a direct media upload
 
 ### [Posts](docs/sdks/posts/README.md)
 
@@ -277,8 +279,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`fieldsGet`](docs/sdks/fields/README.md#get) - Get field
 - [`fieldsList`](docs/sdks/fields/README.md#list) - List fields
 - [`fieldsUpdate`](docs/sdks/fields/README.md#update) - Update field
+- [`mediaCompleteUpload`](docs/sdks/media/README.md#completeupload) - Complete a direct media upload
 - [`mediaDelete`](docs/sdks/media/README.md#delete) - Delete media asset
 - [`mediaGet`](docs/sdks/media/README.md#get) - Get media asset
+- [`mediaInitiateUpload`](docs/sdks/media/README.md#initiateupload) - Start a direct media upload
 - [`mediaList`](docs/sdks/media/README.md#list) - List media assets
 - [`mediaUpdate`](docs/sdks/media/README.md#update) - Update media asset
 - [`mediaUpload`](docs/sdks/media/README.md#upload) - Upload media asset
@@ -580,11 +584,11 @@ run();
 
 
 **Inherit from [`MarbleError`](./src/models/errors/marbleerror.ts)**:
-* [`ErrorT`](./src/models/errors/errort.ts): Applicable to 18 of 30 methods.*
-* [`ForbiddenError`](./src/models/errors/forbiddenerror.ts): Status code `403`. Applicable to 18 of 30 methods.*
-* [`NotFoundError`](./src/models/errors/notfounderror.ts): Status code `404`. Applicable to 18 of 30 methods.*
-* [`ConflictError`](./src/models/errors/conflicterror.ts): Status code `409`. Applicable to 10 of 30 methods.*
-* [`PageNotFoundError`](./src/models/errors/pagenotfounderror.ts): Applicable to 5 of 30 methods.*
+* [`ErrorT`](./src/models/errors/errort.ts): Applicable to 20 of 32 methods.*
+* [`ForbiddenError`](./src/models/errors/forbiddenerror.ts): Status code `403`. Applicable to 20 of 32 methods.*
+* [`NotFoundError`](./src/models/errors/notfounderror.ts): Status code `404`. Applicable to 19 of 32 methods.*
+* [`ConflictError`](./src/models/errors/conflicterror.ts): Status code `409`. Applicable to 10 of 32 methods.*
+* [`PageNotFoundError`](./src/models/errors/pagenotfounderror.ts): Applicable to 5 of 32 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

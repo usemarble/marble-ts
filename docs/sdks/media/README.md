@@ -9,6 +9,8 @@
 * [update](#update) - Update media asset
 * [delete](#delete) - Delete media asset
 * [upload](#upload) - Upload media asset
+* [initiateUpload](#initiateupload) - Start a direct media upload
+* [completeUpload](#completeupload) - Complete a direct media upload
 
 ## list
 
@@ -403,5 +405,166 @@ run();
 | ------------------------- | ------------------------- | ------------------------- |
 | errors.ForbiddenError     | 403                       | application/json          |
 | errors.ErrorT             | 400, 413                  | application/json          |
+| errors.ServerError        | 500                       | application/json          |
+| errors.MarbleDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## initiateUpload
+
+Get a signed URL to PUT a file straight to storage, for images, audio and video up to 250 MiB. The PUT must send exactly `size` bytes with the returned headers; storage refuses any other length, and the URL can only create the file, not replace it. Then call the complete endpoint with the token. The URL expires after 10 minutes. Documents such as PDFs use the multipart upload endpoint. Requires a private API key.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="post_/v1/media/upload/initiate" method="post" path="/v1/media/upload/initiate" -->
+```typescript
+import { Marble } from "@usemarble/sdk";
+
+const marble = new Marble({
+  apiKey: process.env["MARBLE_API_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await marble.media.initiateUpload({
+    contentType: "image/png",
+    size: 482133,
+    name: "Hero image",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { MarbleCore } from "@usemarble/sdk/core.js";
+import { mediaInitiateUpload } from "@usemarble/sdk/funcs/mediaInitiateUpload.js";
+
+// Use `MarbleCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const marble = new MarbleCore({
+  apiKey: process.env["MARBLE_API_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await mediaInitiateUpload(marble, {
+    contentType: "image/png",
+    size: 482133,
+    name: "Hero image",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("mediaInitiateUpload failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.InitiateMediaUploadBody](../../models/initiatemediauploadbody.md)                                                                                                      | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.InitiateMediaUploadResponse](../../models/initiatemediauploadresponse.md)\>**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ForbiddenError     | 403                       | application/json          |
+| errors.ErrorT             | 400, 429                  | application/json          |
+| errors.ServerError        | 500                       | application/json          |
+| errors.MarbleDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## completeUpload
+
+Check the file sent to the signed URL and create the media asset. Safe to retry. Requires a private API key.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="post_/v1/media/upload/complete" method="post" path="/v1/media/upload/complete" -->
+```typescript
+import { Marble } from "@usemarble/sdk";
+
+const marble = new Marble({
+  apiKey: process.env["MARBLE_API_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await marble.media.completeUpload({
+    token: "<value>",
+    name: "Hero image",
+    alt: "Dashboard screenshot",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { MarbleCore } from "@usemarble/sdk/core.js";
+import { mediaCompleteUpload } from "@usemarble/sdk/funcs/mediaCompleteUpload.js";
+
+// Use `MarbleCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const marble = new MarbleCore({
+  apiKey: process.env["MARBLE_API_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await mediaCompleteUpload(marble, {
+    token: "<value>",
+    name: "Hero image",
+    alt: "Dashboard screenshot",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("mediaCompleteUpload failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.CompleteMediaUploadBody](../../models/completemediauploadbody.md)                                                                                                      | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.MediaResponse](../../models/mediaresponse.md)\>**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.ErrorT             | 400                       | application/json          |
+| errors.ForbiddenError     | 403                       | application/json          |
+| errors.NotFoundError      | 404                       | application/json          |
 | errors.ServerError        | 500                       | application/json          |
 | errors.MarbleDefaultError | 4XX, 5XX                  | \*/\*                     |
