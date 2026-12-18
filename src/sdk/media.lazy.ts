@@ -83,6 +83,40 @@ const mediaUpload =
       )).then((module) => module.mediaUpload(...args).$inspect()),
     )) as typeof import("../funcs/mediaUpload.js").mediaUpload;
 
+let mediaInitiateUpload$module:
+  | Promise<typeof import("../funcs/mediaInitiateUpload.js")>
+  | undefined;
+const mediaInitiateUpload =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/mediaInitiateUpload.js").mediaInitiateUpload
+    >
+  ) =>
+    new APIPromise(
+      (mediaInitiateUpload$module ??= import("../funcs/mediaInitiateUpload.js")
+        .catch((error: unknown) => {
+          mediaInitiateUpload$module = undefined;
+          throw error;
+        })).then((module) => module.mediaInitiateUpload(...args).$inspect()),
+    )) as typeof import("../funcs/mediaInitiateUpload.js").mediaInitiateUpload;
+
+let mediaCompleteUpload$module:
+  | Promise<typeof import("../funcs/mediaCompleteUpload.js")>
+  | undefined;
+const mediaCompleteUpload =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/mediaCompleteUpload.js").mediaCompleteUpload
+    >
+  ) =>
+    new APIPromise(
+      (mediaCompleteUpload$module ??= import("../funcs/mediaCompleteUpload.js")
+        .catch((error: unknown) => {
+          mediaCompleteUpload$module = undefined;
+          throw error;
+        })).then((module) => module.mediaCompleteUpload(...args).$inspect()),
+    )) as typeof import("../funcs/mediaCompleteUpload.js").mediaCompleteUpload;
+
 export class Media extends ClientSDK {
   /**
    * List media assets
@@ -163,6 +197,40 @@ export class Media extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.MediaResponse> {
     return unwrapAsync(mediaUpload(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Start a direct media upload
+   *
+   * @remarks
+   * Get a signed URL to PUT a file straight to storage, for images, audio and video up to 250 MiB. The PUT must send exactly `size` bytes with the returned headers; storage refuses any other length, and the URL can only create the file, not replace it. Then call the complete endpoint with the token. The URL expires after 10 minutes. Documents such as PDFs use the multipart upload endpoint. Requires a private API key.
+   */
+  async initiateUpload(
+    request: models.InitiateMediaUploadBody,
+    options?: RequestOptions,
+  ): Promise<models.InitiateMediaUploadResponse> {
+    return unwrapAsync(mediaInitiateUpload(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Complete a direct media upload
+   *
+   * @remarks
+   * Check the file sent to the signed URL and create the media asset. Safe to retry. Requires a private API key.
+   */
+  async completeUpload(
+    request: models.CompleteMediaUploadBody,
+    options?: RequestOptions,
+  ): Promise<models.MediaResponse> {
+    return unwrapAsync(mediaCompleteUpload(
       this,
       request,
       options,

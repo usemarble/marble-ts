@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 09ace5d6-2450-4685-aba1-9fca7e90771a
 management:
-  docChecksum: c18f80d161389e0c6a9694ba0e4abd8a
+  docChecksum: 4be5bc4791e2a61377082a01cedc8c3a
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.4
-  generationVersion: 2.973.3
-  releaseVersion: 1.5.0
-  configChecksum: b76d70a26b850ccdfe07dc48d904457e
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 1.6.0
+  configChecksum: 168b41e9ed939cd7ffc85ecb0ac26c4b
   repoURL: https://github.com/usemarble/marble-ts.git
   installationURL: https://github.com/usemarble/marble-ts
   published: true
 persistentEdits:
-  generation_id: 5df45525-4101-4acc-bc9d-598914693e4a
-  pristine_commit_hash: f58e79d154b130ebc5b22289f574ffd2900a9ca5
-  pristine_tree_hash: 21ed5c0ab816331834174d2781d40dc96c9a55d1
+  generation_id: 9fc54b4f-a214-4790-9217-34b22b94c27e
+  pristine_commit_hash: 6eff0dbff5ab10cf982ea475bce29b6211b2ed2f
+  pristine_tree_hash: 2743ecd4da05fe20b70eda644432ab6eaa3ca40f
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -115,6 +115,10 @@ trackedFiles:
     id: ec9261ee790c
     last_write_checksum: sha1:eb57304e414c61d514f0d33e6bce41a85ad8e6cb
     pristine_git_object: c84ec0809b4c1ebbc108367438ae6b6c8a3f5ac2
+  docs/models/completemediauploadbody.md:
+    id: 84440a9b6c54
+    last_write_checksum: sha1:372fcbb0d7d4791c264850f9c4dfaab7a72ba10b
+    pristine_git_object: 0b8d12087437867fc453f0a8969fc538063f41e5
   docs/models/contentformat.md:
     id: dae0eb1df693
     last_write_checksum: sha1:8d00d4961561a5663fa03a4e7ad9e7bfa0556caf
@@ -263,6 +267,14 @@ trackedFiles:
     id: a3e5d1b56bb6
     last_write_checksum: sha1:632b42515c86e0f82a7c4648de174b8148922a0f
     pristine_git_object: 0e42973e11ee021f07d1242ee8a03c951a2c88f3
+  docs/models/initiatemediauploadbody.md:
+    id: 26370ee3b093
+    last_write_checksum: sha1:faa1fe3cc5ef0e40e22362fb1ae13640693cfe8e
+    pristine_git_object: 62cf1fca28fe6dc7867e485d7fbc62a48e4a3364
+  docs/models/initiatemediauploadresponse.md:
+    id: ccbdafac5282
+    last_write_checksum: sha1:78c8330e0a4fd0d80c485b9a3cdddf4f3ff47654
+    pristine_git_object: 745e7f90223d49e08cda7856839f1fce38df5962
   docs/models/media.md:
     id: 54a74fc7a3f0
     last_write_checksum: sha1:5e85eac5435cf2b8e1110b760876051494cdb700
@@ -279,6 +291,14 @@ trackedFiles:
     id: d97d24949b29
     last_write_checksum: sha1:5bccb831590785b9a41c25b67cf0c0b4b0af3100
     pristine_git_object: a9c6e48da29bc391092d8aca0ca511b88b030580
+  docs/models/mediauploadmethod.md:
+    id: 22ba253e52f9
+    last_write_checksum: sha1:a6179f8ddcdbdeea97dccd184bf1003092c595c3
+    pristine_git_object: 0716168a2aa47c1dc07a5d30236910c31f3e7466
+  docs/models/mediauploadtarget.md:
+    id: e7ff52cbd2ff
+    last_write_checksum: sha1:386a79e0dbc0a99e8a29e3483ff043562383f381
+    pristine_git_object: f913ca67b13a26dcd9aea3a47543a92795df39ae
   docs/models/operations/deletev1authorsidentifierrequest.md:
     id: f42a1ac1a9c6
     last_write_checksum: sha1:8ecc57d27d5b954efdaaa59e0513c9f7586010ab
@@ -537,8 +557,8 @@ trackedFiles:
     pristine_git_object: b52f229b349fe774a7ab6ea5fb5d82b53513eacc
   docs/sdks/media/README.md:
     id: 23e985927992
-    last_write_checksum: sha1:e219d617de90356e9b33f1d4cae704ed51c51f31
-    pristine_git_object: e3d88607c147fa0519d83602d70d0534f06ce0b9
+    last_write_checksum: sha1:28e3d9317b737e6e22c8ab059478463c0d16fc90
+    pristine_git_object: 5450472e3553212003e3099d646f2d03eed2a44f
   docs/sdks/posts/README.md:
     id: 688ed1fc5d91
     last_write_checksum: sha1:5d4ef098ca3967f500783d0eb52388022d358b83
@@ -569,12 +589,12 @@ trackedFiles:
     pristine_git_object: e71dfe3f0a1d6fe1d85f98a70041a293f44a59d5
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:93a983b29217f120b98ff152853ad7ee3c7e9f29
-    pristine_git_object: 109ec41ede684714dd5677c14ad8f03304ad3945
+    last_write_checksum: sha1:6075563e5b9ac56e0f53243d7c2163fa47855827
+    pristine_git_object: fb242b0e3b278d19c5a5333d142f874a8f391ec3
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:19091005d4fa725fc77eab40b4132b7cc0b690d1
-    pristine_git_object: 886fa063b14741c86337d5e4e00c9d2941ee658e
+    last_write_checksum: sha1:104d96722843b5a219d32527ae4728796fa9e7a3
+    pristine_git_object: 24fab09c108a70d4e049f06c380e7e472f147706
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0498cf94d5892376f01cc5ff8440e55590a229fd
@@ -639,6 +659,10 @@ trackedFiles:
     id: ea4ad4a688d9
     last_write_checksum: sha1:d2c60fd01e8d61e7320a72d4fd9b78b35e170c95
     pristine_git_object: fd4246907dc480d070de20da89e527caff1b10a2
+  src/funcs/mediaCompleteUpload.ts:
+    id: e6914f12c7e2
+    last_write_checksum: sha1:b7d4f8abd391d110dc640e62e18a68cad76b90ab
+    pristine_git_object: ea73701d255973859d0ea835ab052945ed4e80f7
   src/funcs/mediaDelete.ts:
     id: 74d8cde2b3b8
     last_write_checksum: sha1:f93f94a569aa3acff8ddf07e5c23830813b88ee5
@@ -647,6 +671,10 @@ trackedFiles:
     id: 7ef6751555fa
     last_write_checksum: sha1:53a6471a9939740a0702fc7395a260f4c067d7bd
     pristine_git_object: eb72379ea5b46bca8a86dfe07b603917d48c6359
+  src/funcs/mediaInitiateUpload.ts:
+    id: 0738b85ba1f8
+    last_write_checksum: sha1:102f7ee14c5fad327b39fbb03b34b3d366f3d260
+    pristine_git_object: 331302e0c9108f5f619482f678b9eff1b2f0ade9
   src/funcs/mediaList.ts:
     id: ac0c0df3fec6
     last_write_checksum: sha1:319a9bd1f6e9545f610eee95847cb0f2fcee5b8b
@@ -721,8 +749,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:01f753867d34078028d531ffe35eebe602fd07ca
-    pristine_git_object: 1a65d4c8c818b4c1fc8179a3e9379bd8695927f4
+    last_write_checksum: sha1:b89a957db00f4835685b33b754952a0fe4a41b3c
+    pristine_git_object: 493c15ffff560543241465d3d1d117f1f08089ef
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:d49408b88c0328b6ff59dc02466fc956dfd3c706
@@ -803,6 +831,10 @@ trackedFiles:
     id: efc52cc5c690
     last_write_checksum: sha1:f665503fffc30d52c242f07a4ccf6ff1264abcfd
     pristine_git_object: bb6d8f46b24faa5c5449161207d58e3698fd68ca
+  src/models/completemediauploadbody.ts:
+    id: 96b42beb23de
+    last_write_checksum: sha1:5f8b416d96c50c1231d784fed18f1f1cbcacb170
+    pristine_git_object: c656ad2048c7b384ba6e68e2148c565d278f86be
   src/models/contentformat.ts:
     id: 97bc3b82a087
     last_write_checksum: sha1:2b6012be888e1e03b0580695734393074fa8c2b8
@@ -941,8 +973,16 @@ trackedFiles:
     pristine_git_object: d6ac8627c91d917d8f695750ad078a8c608b6abf
   src/models/index.ts:
     id: f93644b0f37e
-    last_write_checksum: sha1:7534be76c6f20fd564c0c772f3e0a9ee62191ab5
-    pristine_git_object: 99c51a2ed6a0314ad6632833fec9c65ed0001ce8
+    last_write_checksum: sha1:0a706ff39dba512d1ee12fd9f39f3215c7fea73a
+    pristine_git_object: 365ff931981a8df5129391f244b0f613dc749475
+  src/models/initiatemediauploadbody.ts:
+    id: 79d1a6709b66
+    last_write_checksum: sha1:9f0d745e299ecb78b162a133743f4778c74abc03
+    pristine_git_object: 5fe4de0fcfb285e2481cacceb3778c05bb9cde4a
+  src/models/initiatemediauploadresponse.ts:
+    id: 4a85b78ecc52
+    last_write_checksum: sha1:6ce73f734c0b870a07f5bf01282165a6cf713c80
+    pristine_git_object: 1607422f9dc561cc4aaa9d8b173b07fb42cd1d5f
   src/models/media.ts:
     id: 03232138a3e2
     last_write_checksum: sha1:dcbeab47d7aaf2711a2a1ab636d561741720e6ff
@@ -1173,12 +1213,12 @@ trackedFiles:
     pristine_git_object: ecac2264817bb369ff2dbf0f0e9029807e67ff77
   src/sdk/media.lazy.ts:
     id: 6847c42d753f
-    last_write_checksum: sha1:7f1b055b5bee79972d7e6f92754581917f7b7de3
-    pristine_git_object: 1e42d7abccf8cff0168ef16c63916adea2b0fc51
+    last_write_checksum: sha1:b039151193d2cf153098f8eb2110c40d540d8fc8
+    pristine_git_object: e7f9a8b6e8ffa9928c6ea8a406b9044d223c3157
   src/sdk/media.ts:
     id: e591d523b9e9
-    last_write_checksum: sha1:5e38997f127ff382ff154370da755348626b120e
-    pristine_git_object: f0c800019d8534a37ae6e7241de7f6397fb64b71
+    last_write_checksum: sha1:f1f309f6a0866f34952a4a03c19d4dd515e7fb43
+    pristine_git_object: 5b7a971ea11ce0bf6dfc0efd3aeafef0839d420e
   src/sdk/posts.lazy.ts:
     id: 6b2e0cb20765
     last_write_checksum: sha1:cd56ca1b40e522ecf0c1afd78353476fd7a26869
@@ -1713,4 +1753,36 @@ examples:
           application/json: {"error": "Post not found", "message": "The requested resource does not exist"}
         "500":
           application/json: {"error": "Internal server error", "message": "Failed to fetch resource"}
+  post_/v1/media/upload/initiate:
+    speakeasy-default-post-/v1-/media/upload/initiate:
+      requestBody:
+        application/json: {"contentType": "image/png", "size": 482133, "name": "Hero image"}
+      responses:
+        "201":
+          application/json: {"upload": {"url": "https://cavernous-cantaloupe.biz/", "method": "PUT", "headers": {"Content-Type": "image/png"}, "token": "<value>", "expiresAt": "2026-12-17T10:10:00Z"}}
+        "403":
+          application/json: {"error": "Forbidden", "message": "Write operations require a private API key (msk_...). Public keys are read-only."}
+        "400":
+          application/json: {"error": "Invalid query parameters", "details": [{"field": "limit", "message": "Expected number, received string"}], "message": "Validation failed"}
+        "500":
+          application/json: {"error": "Internal server error", "message": "Failed to fetch resource"}
+  post_/v1/media/upload/complete:
+    speakeasy-default-post-/v1-/media/upload/complete:
+      requestBody:
+        application/json: {"token": "<value>", "name": "Hero image", "alt": "Dashboard screenshot"}
+      responses:
+        "201":
+          application/json: {"media": {"id": "cryitfjp1234jl04vdnycek8", "name": "Hero image", "url": "https://cdn.marblecms.com/media/hero.jpg", "alt": "A dashboard screenshot", "size": 382019, "mimeType": "image/jpeg", "width": 1600, "height": 900, "duration": 12000, "blurHash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj", "type": "document", "createdAt": "2024-01-15T10:00:00Z", "updatedAt": "2024-01-16T12:00:00Z"}}
+        "400":
+          application/json: {"error": "Invalid query parameters", "details": [{"field": "limit", "message": "Expected number, received string"}], "message": "Validation failed"}
+        "403":
+          application/json: {"error": "Forbidden", "message": "Write operations require a private API key (msk_...). Public keys are read-only."}
+        "404":
+          application/json: {"error": "Post not found", "message": "The requested resource does not exist"}
+        "500":
+          application/json: {"error": "Internal server error", "message": "Failed to fetch resource"}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `marble.media.initiateUpload()`: **Added**
+  * `marble.media.completeUpload()`: **Added**
