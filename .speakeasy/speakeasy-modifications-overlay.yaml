@@ -361,3 +361,23 @@ actions:
   - target: $["paths"]["/v1/feedback"]["post"]
     update:
       x-speakeasy-ignore: true
+  - target: $["paths"]["/v1/media/upload/initiate"]["post"]
+    update:
+      x-speakeasy-name-override: initiateUpload
+    x-speakeasy-metadata:
+      after: sdk.media.initiateUpload()
+      before: sdk.media.postV1MediaUploadInitiate()
+      type: method-name
+  - target: $["paths"]["/v1/media/upload/complete"]["post"]
+    update:
+      x-speakeasy-name-override: completeUpload
+    x-speakeasy-metadata:
+      after: sdk.media.completeUpload()
+      before: sdk.media.postV1MediaUploadComplete()
+      type: method-name
+  - target: $["components"]["schemas"]["InitiateMediaUploadResponse"]["properties"]["upload"]
+    update:
+      title: MediaUploadTarget
+  - target: $["components"]["schemas"]["InitiateMediaUploadResponse"]["properties"]["upload"]["properties"]["method"]
+    update:
+      title: MediaUploadMethod
